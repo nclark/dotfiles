@@ -13,6 +13,7 @@
 
 (defsrc
   caps a s d f j k l ; f5 fn ralt
+  mbck mfwd
 )
 
 ;; A home-row key becomes its modifier only when:
@@ -51,8 +52,12 @@
   fn (tap-hold-press 200 500 @fv fn)
 )
 
+;; Unimouse thumb buttons (Kanata mouse mapping): rear = back button -> Enter,
+;; front = forward button -> FluidVoice. Mouse mapping is not per device:
+;; it applies to the back/forward buttons of any mouse.
 ;; caps -> ctrl. f5 and the physical right option key -> FluidVoice.
 ;; (The ; home-row hold still sends a real right option.)
 (deflayer base
   lctl @a @s @d @f @j @k @l @; @fv @fn @fv
+  ret @fv
 )
