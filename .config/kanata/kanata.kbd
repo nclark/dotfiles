@@ -2,40 +2,57 @@
 ;; The Advantage 360 Pro handles its own mods in ZMK firmware and is not intercepted.
 ;;
 ;; Arrangement:  A=opt  S=ctrl  D=cmd  F=shift  |  J=shift  K=cmd  L=ctrl  ;=opt
+;;
+;; Needs kanata 1.13+ (defhands, tap-hold-opposite-hand-release, VirtualHIDDevice v8).
 
 (defcfg
   process-unmapped-keys yes
   concurrent-tap-hold yes
-  ;; match ZMK require-prior-idle-ms on the Adv360: typing within 150ms
-  ;; before a home-row key resolves it as tap instantly (no hold buffering)
-  tap-hold-require-prior-idle 150
   macos-dev-names-include ("Apple Internal Keyboard / Trackpad")
 )
 
 (defsrc
-  caps a s d f j k l ; f5
+  caps a s d f j k l ; f5 fn ralt
 )
 
-;; tap-time = ZMK quick-tap-ms (re-press within N ms after tap = instant repeat)
-;; hold-time = ZMK tapping-term-ms
-(defvar
-  tap-time 175
-  hold-time 200
+;; A home-row key becomes its modifier only when:
+;;   - a key on the OTHER hand is pressed and released while it is down, or
+;;   - it is held past the timeout with nothing else pressed (for cmd-click etc).
+;; A key on the SAME hand resolves it as a letter at once (default same-hand tap).
+;; Keys with no hand (space, enter, tab, arrows) wait for the timeout.
+(defhands
+  (left  grv 1 2 3 4 5 q w e r t a s d f g z x c v b)
+  (right 6 7 8 9 0 - = y u i o p [ ] \ h j k l ; ' n m , . /))
+
+;; Timing matches the Adv360 ZMK hold-tap:
+;;   200 = tapping-term-ms, 150 = require-prior-idle-ms, 175 = quick-tap-ms
+(deftemplate hrm (key mod)
+  (tap-hold-opposite-hand-release 200 $key $mod
+    (timeout hold)
+    (require-prior-idle 150)
+    (tap-repress-timeout 175))
 )
 
 (defalias
-  a (tap-hold-release $tap-time $hold-time a lalt)
-  s (tap-hold-release $tap-time $hold-time s lctl)
-  d (tap-hold-release $tap-time $hold-time d lmet)
-  f (tap-hold-release $tap-time $hold-time f lsft)
-  j (tap-hold-release $tap-time $hold-time j rsft)
-  k (tap-hold-release $tap-time $hold-time k rmet)
-  l (tap-hold-release $tap-time $hold-time l rctl)
-  ; (tap-hold-release $tap-time $hold-time ; ralt)
+  a (t! hrm a lalt)
+  s (t! hrm s lctl)
+  d (t! hrm d lmet)
+  f (t! hrm f lsft)
+  j (t! hrm j rsft)
+  k (t! hrm k rmet)
+  l (t! hrm l rctl)
+  ; (t! hrm ; ralt)
+
+  ;; FluidVoice dictation = ctrl+shift+cmd+V.
+  fv C-S-M-v
+
+  ;; fn alone -> FluidVoice. Any other key pressed while fn is down makes it
+  ;; a normal fn at once; released alone within 500 ms it taps the shortcut.
+  fn (tap-hold-press 200 500 @fv fn)
 )
 
-;; caps -> ctrl and f5 -> ctrl+shift+cmd+V migrated from Karabiner-Elements,
-;; since KE no longer modifies events on the internal keyboard.
+;; caps -> ctrl. f5 and the physical right option key -> FluidVoice.
+;; (The ; home-row hold still sends a real right option.)
 (deflayer base
-  lctl @a @s @d @f @j @k @l @; C-S-M-v
+  lctl @a @s @d @f @j @k @l @; @fv @fn @fv
 )

@@ -110,6 +110,12 @@
       "devices": [
         {
           "identifiers": {
+            "is_keyboard": true
+          },
+          "ignore": true
+        },
+        {
+          "identifiers": {
             "is_keyboard": true,
             "is_pointing_device": true,
             "product_id": 8193,
