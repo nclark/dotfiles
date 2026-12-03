@@ -170,6 +170,11 @@ inoremap <S-D-e> :History<CR>
 " FZF Buffer
 nnoremap <leader>b :Buffer<cr>
 
+Plug 'glacambre/firenvim', { 'do': { _ -> firenvim#install(0) } }
+
+" GhostText: edit a browser textarea from THIS (terminal) nvim. Click the GhostText icon in Chrome.
+Plug 'subnut/nvim-ghost.nvim'
+
 call plug#end()
 
 lua require("nvim-tree").setup()

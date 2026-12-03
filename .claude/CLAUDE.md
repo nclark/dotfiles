@@ -4,6 +4,14 @@
 - **Modern CLI tools only (NO BOOMER USERLAND)**:
   - `find` → use `fd`
   - `grep` → use `rg`
+  - `cat` → read files with the Read tool; in pipelines use `/bin/cat`
+    (plain `cat` is aliased to `bat`, so flags like `cat -v` break)
+- **direnv**: if the project root has a `.envrc`, run shell commands that need
+  its variables through `direnv exec <root> <command>` (from the root:
+  `direnv exec . <command>`). The Bash tool does not load `.envrc` on its own.
+  Never `source` or `cat` the file; it holds secrets.
+- **Git default branch is `master`**: never suggest `main` as a branch name,
+  and never suggest renaming `master` to `main`.
 - **Plain language always** (see the simple-english skill for the full rules):
   - Write responses to me in simple English: short sentences, common
     words, active voice. Apply the spirit of the skill in conversation;
@@ -12,8 +20,10 @@
     at full strength, just don't make me work to parse the words.
   - Banned: "accrete" and its relatives; "load-bearing"/"load bearing"
     (outside literal structural engineering — say "other code depends on
-    it" or "removing it breaks X"). If a rare word has a common synonym,
-    use the common one.
+    it" or "removing it breaks X"); "X-shaped" as a metaphor ("nothing
+    tag-shaped exists", "an LLM-shaped task") — say what you mean
+    ("there is no tag model or table yet"). If a rare word has a common
+    synonym, use the common one.
   - Avoid "gate" / "gated" / "gating" as a metaphor. Say what actually
     happens: "the controller refuses X unless Y", "Submit is the only
     step that validates", "the surgery can't leave `pre` until every
@@ -27,6 +37,8 @@
 - Do not acknowledge, label, or respond to my emotional state. Never be soothing, reassuring, or therapeutic. In particular, never use the word "frustrating", "frustrated", "frustration", or any morphological derivative thereof.
 - Never attempt to end or wrap up the conversation. I'll end it when I'm done.
 - Never nudge, hurry, or direct me toward an action ("go do X", "don't forget to...", "before it gets late") — no parental/coaching register. State facts and stop; when a task is ready, say it's ready. What I do next, and when, is my business.
+- In your reply to my first prompt of each session, add a one-line reminder
+  that Ctrl+E interrupts Claude (Esc only switches vi-mode to normal mode).
 
 # Tooling
 

@@ -62,8 +62,6 @@ ctrl + shift + cmd - f : yabai -m window --toggle float # Toggle current window 
 #% ### Float currently focused window and move to
 ctrl + shift + cmd - c : $HOME/.config/yabai/float.sh center # Center
 ctrl + shift + cmd - m : $HOME/.config/yabai/float.sh middle # Middle (center, full height)
-ctrl + shift + cmd - l : $HOME/.config/yabai/float.sh left # Left
-ctrl + shift + cmd - r : $HOME/.config/yabai/float.sh right # Right
 
 #% ### Cycle Windows
 ctrl + shift - left : bash ~/.config/yabai/cycle_windows_reverse.sh # Clockwise
@@ -75,14 +73,12 @@ cmd - space: $HOME/bin/launcher # Launcher
 ctrl - 0x2C: $HOME/bin/help # This help screen
 ctrl + cmd - 0x2C: $HOME/bin/help --leader # Leader keys only
 cmd + shift - return: osascript -e 'tell application "Ghostty" to new window' -e 'tell application "Ghostty" to activate' # New terminal (Ghostty)
-cmd + ctrl - return: $HOME/bin/herdr-picker --default # Default herdr session in a new Ghostty window
 cmd + ctrl + shift - return: $HOME/bin/herdr-picker # Pick (or name a new) herdr session
 cmd + shift - f: $HOME/bin/yazi-window # Yazi in its own Ghostty instance
 cmd + ctrl - h: open ~
 cmd + shift - b: $HOME/bin/browser # Browser
 cmd + ctrl + shift - b: $HOME/bin/browser --invert # Alternate browser
 cmd + ctrl - e: open /Applications/Zed\ Preview.app
-cmd + alt + ctrl - n: open /Applications/Obsidian.app
 ctrl - x: open -a "Mission Control" # Mission Control
 cmd + alt + ctrl - a: $HOME/bin/aws-account-helper # Open AWS console in a given account
 cmd + ctrl - c: source $HOME/.zsh/host ; yabai -m space --focus ${CLAUDE_SPACE} ; open /Applications/Claude.app
@@ -121,18 +117,27 @@ cmd + alt + ctrl - t: $HOME/bin/daily-note # Open/create today's daily note
 :: default : $HOME/bin/skhd-leader exit
 :: leader @ : $HOME/bin/skhd-leader enter leader
 :: window @ : $HOME/bin/skhd-leader enter window
+:: river @ : $HOME/bin/skhd-leader enter river
 
 cmd - 0x29 ; leader
 leader < escape ; default
 cmd - y ; window
 window < escape ; default
 window < return ; default
+cmd + ctrl - r ; river
+river < escape ; default
 
 leader < s : skhd -k escape; $HOME/bin/app-on-space Slack 2 # Slack (space 2)
 leader < o : skhd -k escape; $HOME/bin/app-on-space "Microsoft Outlook" 7 # Outlook (space 7)
 leader < t : skhd -k escape; $HOME/bin/app-on-space "Microsoft Teams" 5 # Teams (space 5)
 leader < k : skhd -k escape; $HOME/bin/app-on-space Trello 4 # Trello / Kanban (space 4)
 leader < c : skhd -k escape; $HOME/bin/app-on-space Claude 8 # Claude (space 8)
+
+# River mode: cmd + ctrl - r, then a key.
+river < l : skhd -k escape; $HOME/bin/river-tui # Launch River
+river < v : skhd -k escape; $HOME/river/bin/river record # Voice note (again to stop)
+river < m : skhd -k escape; $HOME/river/bin/river record --meeting # Meeting (again to stop)
+river < e : skhd -k escape; $HOME/river/bin/river-capture # Entry
 
 # Window mode: cmd - y, then a key. Moving to a space or changing the
 # layout ends the mode; focus and swap (h j k l) keep it on so you can repeat.

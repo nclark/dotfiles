@@ -6,9 +6,11 @@ homebrew_sbin=/opt/homebrew/sbin
 cargo_bin=$HOME/.cargo/bin
 bun_bin="$HOME/.bun/bin"
 team_bin="$HOME/workspace/djo/mkteam"
+river_bin="$HOME/river/bin"
 
 
-export PATH=$current_bin:$home_bin:$homebrew_bin:$homebrew_sbin:$cargo_bin:$local_bin:$bun_bin:$PATH:$team_bin
+
+export PATH=$current_bin:$home_bin:$homebrew_bin:$homebrew_sbin:$cargo_bin:$local_bin:$bun_bin:$PATH:$team_bin:$river_bin
 
 export EDITOR=/opt/homebrew/bin/nvim
 export ERL_AFLAGS="-kernel shell_history enabled"
@@ -17,3 +19,4 @@ export XDG_CONFIG_HOME=$HOME/.config
 export CONF=$XDG_CONFIG_HOME
 export AWS_CLI_AUTO_PROMPT=off
 export DOCKER_HOST="unix://$HOME/.config/colima/default/docker.sock"
+export PLANNOTATOR_AGENT_TERMINAL_REMOTE=1

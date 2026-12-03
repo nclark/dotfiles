@@ -40,6 +40,7 @@ fi
 case "$MODE" in
   leader) GLOW_BAR=0xE64a2a10 GLOW=0xfffaa968 ICON="󱓞" ;;   # amber: apps
   window) GLOW_BAR=0xE60f2a4a GLOW=0xff6cb6ff ICON="" ;;   # blue: windows
+  river)  GLOW_BAR=0xE60f3a36 GLOW=0xff7fd8c8 ICON="󰖌" ;;   # teal: River notes
 esac
 
 if [ "$MODE" = default ] || [ -z "$GLOW" ]; then

@@ -196,6 +196,42 @@ s --add item  secure_input right                        \
                      icon.color=0xffeb6f92              \
                      label.color=0xffeb6f92
 
+# River recording: an R, white when idle, sky blue
+# while `river record` runs (the mic dot alone cannot say that: it is on in
+# every meeting). Click for a popup of output+input device pairs; click a
+# pair to switch both. updates=on so the icon follows the recording while
+# the popup is closed.
+s --add item  river_rec right                               \
+  --set river_rec icon="R"                                  \
+                  icon.font="Hack Nerd Font:Bold:19.0"      \
+                  label.drawing=off                         \
+                  icon.padding_left=6                       \
+                  icon.padding_right=6                      \
+                  update_freq=2                             \
+                  updates=on                                \
+                  script="$PLUGINS/river_rec.sh"            \
+                  popup.align=right                         \
+                  popup.background.color=0xff222222         \
+                  popup.background.corner_radius=8          \
+                  popup.background.border_width=1           \
+                  popup.background.border_color=0xff444444  \
+  --subscribe river_rec mouse.clicked mouse.exited.global
+
+# Small light-blue dot while any app is using a microphone. Leftmost item of
+# the right-side cluster (menubar_sync.sh keeps it last in its reorder).
+# Hidden otherwise. updates=on for the same reason as secure_input.
+s --add item  mic_dot right                         \
+  --set mic_dot update_freq=2                       \
+                updates=on                          \
+                drawing=off                         \
+                script="$PLUGINS/mic_dot.sh"        \
+                icon="●"                            \
+                icon.font="Hack Nerd Font:Bold:9.0" \
+                icon.color=0xb39ccfd8               \
+                icon.padding_left=6                 \
+                icon.padding_right=6                \
+                label.drawing=off
+
 # update_freq only triggers on the next tick, not immediately -- without
 # this, the item sits blank for up to 60s after every sketchybar restart.
 # OFF (calendar on e-ink display): NAME=next_event "$PLUGINS/next_event.sh" &

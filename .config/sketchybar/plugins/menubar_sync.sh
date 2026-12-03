@@ -104,7 +104,7 @@ if [ "$sound_done" = 0 ]; then
   sketchybar --set sound width=32 icon.width=32
   order+=(sound)
 fi
-order+=(menubar_sync secure_input)
+order+=(menubar_sync secure_input river_rec mic_dot)
 
 sketchybar --reorder "${order[@]}" >/dev/null 2>&1
 printf '%s\n' "$signature" > "$STATE"

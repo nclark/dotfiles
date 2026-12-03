@@ -10,7 +10,7 @@ if [[ "${TRACE-0}" == "1" ]]; then
 fi
 
 if [[ "${1-}" =~ ^-*h(elp)?$ ]]; then
-    echo 'Usage: tc [path]
+    echo 'Usage: tc [-<size>] [path]
 
 Temporary Claude - Create a temporary directory and launch Claude with --dangerously-skip-permissions
 
@@ -21,6 +21,7 @@ Arguments:
           - A subdirectory name under ~/workspace/djo
           - A subdirectory name under ~/workspace/claudes
           If provided, creates a symlink to this directory in the temp dir.
+  -<size> Optional auto-compact window for this launch (e.g. -300k, -1.0m).
 
 Examples:
   tc                              # Just temp dir + Claude
@@ -28,13 +29,27 @@ Examples:
   tc 20251202-saved               # Link to ~/workspace/claudes/20251202-saved
   tc ~/some/other/path            # Link to absolute path
   tc ../relative/path             # Link to relative path
+  tc -300k myproject              # Same, compacting at 300k
 
 '
     exit
 fi
 
 main() {
-    local target_path=""
+    local target_path="" rest=()
+
+    # Pull out a size flag like -300k or -1.0m wherever it appears. The env var only takes plain numbers.
+    for arg in "$@"; do
+        if [[ "$arg" =~ ^-([0-9]+(\.[0-9]+)?)([kKmM])$ ]]; then
+            local mult=1000
+            [[ "${BASH_REMATCH[3]}" == [mM] ]] && mult=1000000
+            export CLAUDE_CODE_AUTO_COMPACT_WINDOW
+            CLAUDE_CODE_AUTO_COMPACT_WINDOW=$(awk -v n="${BASH_REMATCH[1]}" -v m="$mult" 'BEGIN { printf "%d", n * m }')
+        else
+            rest+=("$arg")
+        fi
+    done
+    set -- ${rest[@]+"${rest[@]}"}
 
     # If an argument is provided, resolve the path
     if [[ "${1-}" != "" ]]; then

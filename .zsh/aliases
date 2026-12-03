@@ -40,11 +40,21 @@ alias lg=lazygit
 alias ccusage="npx ccusage@latest"
 alias claude="~/.local/bin/claude"
 
-alias nm="~/workspace/projects/calc/bin/nm"
 alias claudes="/Users/nclark/claudes/bin/claudes"
-alias cl="claude --dangerously-skip-permissions"
-alias clr="claude --dangerously-skip-permissions --resume"
 alias clt="claudes tui"
+# cl -300k / cl -1.0m: auto-compact window for this launch (the env var only takes plain numbers)
+cl() {
+  local -a args; local a
+  for a in "$@"; do
+    if [[ $a =~ '^-([0-9]+(\.[0-9]+)?)([kKmM])$' ]]; then
+      local -x CLAUDE_CODE_AUTO_COMPACT_WINDOW=$(printf %d $(( match[1] * (${#${match[3]:l}:#m} ? 1000 : 1000000) )))
+    else
+      args+=("$a")
+    fi
+  done
+  claude --dangerously-skip-permissions "${args[@]}"
+}
+clr() { cl --resume "$@" }
 clrc() { claude remote-control --permission-mode bypassPermissions ${@:+--name} ${@:+"$*"} }
 alias dc=docker-compose
 alias load='sysctl -n vm.loadavg | awk '\''{printf "Load Avg: %s, %s, %s\n", $2, $3, $4}'\'''
@@ -52,3 +62,6 @@ alias load='sysctl -n vm.loadavg | awk '\''{printf "Load Avg: %s, %s, %s\n", $2,
 plannotate() { PLANNOTATOR_REMOTE=1 PLANNOTATOR_PORT=52894 plannotator annotate "$1" | tee "$1.plannotator" }
 pla() { PLANNOTATOR_REMOTE=1 PLANNOTATOR_PORT=52894 plannotator annotate "$1" | tee "$1.plannotator" }
 alias c="/Users/nclark/claudes/bin/claudes"
+
+alias glow='glow -w $(tput cols)'
+alias pt='plannotator-tui'

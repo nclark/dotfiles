@@ -12,27 +12,13 @@ font-size = 16
 # quick-terminal-size = 90%,85%
 # quick-terminal-animation-duration = 0
 
-# TRIAL 2026-11-18: tmux windows instead of native tabs. Native tabs show up
-# in yabai as phantom windows (asmvik/yabai#68), so map the tab shortcuts to
-# tmux's default prefix (Ctrl+B = \x02) instead.
-keybind = cmd+t=text:\x02c
-keybind = cmd+w=text:\x02&
-keybind = cmd+shift+bracket_right=text:\x02n
-keybind = cmd+shift+bracket_left=text:\x02p
-keybind = cmd+digit_1=text:\x021
-keybind = cmd+digit_2=text:\x022
-keybind = cmd+digit_3=text:\x023
-keybind = cmd+digit_4=text:\x024
-keybind = cmd+digit_5=text:\x025
-keybind = cmd+digit_6=text:\x026
-keybind = cmd+digit_7=text:\x027
-keybind = cmd+digit_8=text:\x028
-keybind = cmd+digit_9=text:\x029
+# Native Ghostty tabs (cmd+t). The tmux-tab trial from 2026-11-18 was
+# dropped 2026-12-02.
 
-# No title bar (traffic lights, proxy icon, title): tmux does tabs now.
-macos-titlebar-style = hidden
+# Tabs sit in the title bar. ("hidden" would hide the tab bar too.)
+macos-titlebar-style = tabs
 
-# Breathing room now that the title bar is gone.
+# Breathing room around the text.
 window-padding-x = 10
 window-padding-y = 8
 window-padding-balance = true
