@@ -18,6 +18,7 @@ RIVER_HOME="${RIVER_HOME:-$HOME/river}"
 # `SwitchAudioSource -a` prints them).
 PAIRS=(
   "PowerConf|PowerConf|PowerConf"
+  "PowerConf (Bluetooth)|Anker PowerConf|Anker PowerConf"
   "Jabra|Jabra Engage 75 SE|Jabra Engage 75 SE"
   "MacBook Pro|MacBook Pro Speakers|MacBook Pro Microphone"
   "PA27JCV + C920|PA27JCV|HD Pro Webcam C920"
