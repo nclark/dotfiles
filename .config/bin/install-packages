@@ -19,7 +19,6 @@ declare -a PACKAGES=(
   awscli
   b2-tools
   bash-completion
-  # basictex
   bitwarden-cli
   broot
   busycal
@@ -30,6 +29,7 @@ declare -a PACKAGES=(
   direnv
   # dust
   fd
+  figlet # banner for bin/retro
   # fx
   fzf
   gh
@@ -101,6 +101,7 @@ declare -a WORK_PACKAGES=(
 
 declare -a CASKS=(
   balenaetcher
+  basictex # pdflatex for retro-logger -p (pandoc PDF)
   # bettertouchtool
   # biscuit
   # bitwarden
