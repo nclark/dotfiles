@@ -29,8 +29,8 @@ APPLESCRIPT
 # --- Assignments ---
 
 WORK_BROWSER="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-PERSONAL_BROWSER=orion_browser
-# PERSONAL_BROWSER=librewolf_browser   # flip to this to switch back to LibreWolf
+# PERSONAL_BROWSER=orion_browser   # flip to this to use Orion
+PERSONAL_BROWSER=librewolf_browser
 
 # --- Dispatch ---
 
